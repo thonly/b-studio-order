@@ -35,7 +35,7 @@ if [ "$code" = 200 ]; then
         say "$DAY: THE LIST CHANGED after it was published. The first copy stays."; fail=1
     fi
 elif [ "$code" = 404 ]; then
-    if [ "$(at "$NOW" %H)" -ge 13 ]; then say "$DAY: no list at $(at "$NOW" %H:%M) UTC, though one is due from 12:00"; fail=1; else say "$DAY: no list yet"; fi
+    if [ "$(at "$NOW" %H)" -ge 1 ]; then say "$DAY: no list at $(at "$NOW" %H:%M) UTC, though one is due from 00:05"; fail=1; else say "$DAY: no list yet"; fi
 else say "$DAY: thonly.com answered $code"; fail=1; fi
 
 if [ -f "$F" ]; then

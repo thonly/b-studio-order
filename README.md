@@ -6,7 +6,7 @@ Search results in B-Studio are never ranked. The words choose which B-Skills mat
 
 ## What happens each day (UTC)
 
-1. **From 12:00 the day before**, thonly.com publishes the day's list at `https://thonly.com/data/day/<day>.json`.
+1. **At 00:05 the day before**, thonly.com publishes the day's list at `https://thonly.com/data/day/<day>.json`.
 2. **This repository fetches it**, as anyone can, and keeps its exact bytes at `days/<year>/<day>.json`. Three timestamp authorities sign it (`.tsr`, RFC 3161), and [OpenTimestamps](https://opentimestamps.org) commits it to Bitcoin (`.ots`). GitHub's own runner does this, from [`stamp.yml`](.github/workflows/stamp.yml).
 3. **Until the number exists, it fetches the list again** several times. A list that changed makes the run fail, and the first copy stays.
 4. **At 00:00**, [drand](https://drand.love), run by many independent organizations, publishes a random number. The list and the number give the order.

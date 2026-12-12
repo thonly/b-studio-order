@@ -1,11 +1,11 @@
 name: Keep and timestamp tomorrow's list
 
-# thonly.com publishes each day's list at 12:05 UTC the day before. Its number comes out at 00:00 UTC. GitHub may start a run late,
-# so there are several before the number; each does only what is still missing. The 06:25 run is for Bitcoin's confirmations.
+# thonly.com publishes each day's list at 00:05 UTC the day before, a whole day before its number. GitHub starts scheduled runs late
+# (up to seventeen hours, read 2026-12-12), so there are eight a day; each does only what is still missing.
 # No secrets: the authorities are free and need no account, and the only credential is this run's own GITHUB_TOKEN.
 on:
   schedule:
-    - cron: "25 6,12,13,15,18,21 * * *"
+    - cron: "25 */3 * * *"
   workflow_dispatch:
 
 permissions:
