@@ -1,0 +1,37 @@
+name: Keep and timestamp tomorrow's list
+
+# thonly.com publishes each day's list at 12:05 UTC the day before. Its number comes out at 00:00 UTC. GitHub may start a run late,
+# so there are several before the number; each does only what is still missing. The 06:25 run is for Bitcoin's confirmations.
+# No secrets: the authorities are free and need no account, and the only credential is this run's own GITHUB_TOKEN.
+on:
+  schedule:
+    - cron: "25 6,12,13,15,18,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stamp
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet opentimestamps-client
+      - run: ./stamp.sh
+      # Kept even when the step above failed: the first copy of a list that later changed is the evidence.
+      - if: always()
+        run: |
+          if [ -z "$(git status --porcelain days)" ]; then exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add days
+          git commit -q -m "$(date -u +%Y-%m-%dT%H:%MZ): lists and timestamps"
+          for i in 1 2 3; do git push && exit 0; sleep $((i * 10)); git pull --rebase origin main; done
+          git push

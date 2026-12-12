@@ -1,0 +1,10 @@
+{
+    "name": "b-studio-order",
+    "private": true,
+    "type": "module",
+    "description": "Checks one day's order in B-Studio's search: node verify.mjs 2026-12-13",
+    "license": "CC0-1.0",
+    "dependencies": {
+        "@333eco/primitives": "1.3.0"
+    }
+}
